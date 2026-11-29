@@ -12,6 +12,13 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    date: '2026-11-28',
+    tag: '公众号 · AI 实操',
+    title: 'AI 给你推荐的那个软件，可能是个钓鱼站',
+    desc: 'AI 给你的答案，可能是花钱铺出来的。从 ChatGPT 推荐假官网，到央视虚构手环骗过主流大模型、12 万 GEO 罚单——这条产业链已经成型。普通人怎么防：别把 AI 当判断者，把它当不太靠谱的实习生。',
+    url: 'https://mp.weixin.qq.com/s/YiXM_fDTJu9WoVHk5E01Nw',
+  },
+  {
     date: '2026-11-21',
     tag: '公众号 · AI 实操',
     title: 'AI 到底靠谁的钱活着',
