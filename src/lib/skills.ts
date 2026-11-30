@@ -186,6 +186,20 @@ const CURATED: Record<
     description:
       '解决「读过就散、笔记没处落」的问题：读书全流程编排——通过对话挖掘并映射阅读素材，梳理书籍脉络，把一本书沉淀成内容、方法与工具三层成果。',
   },
+  // 以下 2 个为 2026-11-30 巡检登记（11-24 / 11-27 新推仓库，之前显示原始描述）。
+  'marketing-poster-recipes': {
+    displayName: '营销海报配方库 · marketing-poster-recipes',
+    description:
+      '解决「想做营销海报却总差一口气」的问题：从广告创意配方卡库（超现实微观合成、液体定格等 14 张卡）里选卡填槽，直接产出小红书 / 朋友圈 / 电商可用的 3:4 竖版营销海报。',
+  },
+  'governance-playbook': {
+    displayName: '生态治理策略包 · governance-playbook',
+    description:
+      '解决「平台 / 社区生态乱了不知从哪治起」的问题：把违规分级、处置梯度、治理优先级、健康指标拆成可落地的治理策略包，中小平台和社区直接套用。',
+    // GitHub-only 项目（ClawHub 上无此包，API 404，2026-11-30 巡检确认）：
+    // install 写空字符串 → 卡片不显示安装命令（同 token-optimizer 先例）。
+    install: '',
+  },
 };
 
 // 纯 ClawHub-only 的 skill（GitHub 上没有同名仓库）的手写兜底文案。
@@ -212,6 +226,7 @@ const CLAWHUB: Record<string, { displayName: string; description: string; caseUr
 // 2026-10-26 巡检新增 style-card（第 23 个，10-24 发布，owner 已核实）；
 // 2026-11-16 巡检新增 econ-lens、kepu-quickcut、book-traces（第 24~26 个，
 // econ-lens 11-08 发布；kepu-quickcut 10-24 后补上 ClawHub；book-traces 11-01 发布，ClawHub-only）。
+// 2026-11-30 巡检新增 marketing-poster-recipes（第 27 个，11-27 发布，owner 已核实）。
 const CLAWHUB_SLUGS: string[] = [
   'beauty-offer-auditor',
   'poetry-resonance',
@@ -239,6 +254,7 @@ const CLAWHUB_SLUGS: string[] = [
   'econ-lens',
   'kepu-quickcut',
   'book-traces',
+  'marketing-poster-recipes',
 ];
 
 // GitHub 仓库名与 ClawHub slug 不一致时的映射（例：仓库叫 concept-radar-skill，
