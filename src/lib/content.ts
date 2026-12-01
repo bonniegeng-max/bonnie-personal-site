@@ -12,6 +12,13 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    date: '2026-12-01',
+    tag: '公众号 · AI 实操',
+    title: '都说 AI 编程没门槛了，那我做出来的东西怎么还是个玩具？',
+    desc: '都说 vibe coding 没门槛，我做了个打卡小工具，第二天就不用了。一个月十二讲、十一个版本，从 iPhone 保存图片没反应，到 34 个请求头没一个是我加的——玩具和能用的东西之间，差的不是功能，是每次改完我能自己验一遍。',
+    url: 'https://mp.weixin.qq.com/s/A52vmijLfUz7zB7TNh_OBw',
+  },
+  {
     date: '2026-11-28',
     tag: '公众号 · AI 实操',
     title: 'AI 给你推荐的那个软件，可能是个钓鱼站',
