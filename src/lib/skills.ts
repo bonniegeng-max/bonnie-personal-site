@@ -333,13 +333,17 @@ export const LINES: SkillLine[] = [
 // token-optimizer 已于 2026-10-12 解除隐藏（GitHub-only 展示，见 CURATED 注释）。
 // concept-radar-skill：11-17 新开 concept-radar 仓（与 ClawHub slug 同名，即 skill 源码仓），
 // 两个仓归一化后同 key 会产生重复卡片 → 排除旧仓，2026-11-21 巡检修复。
+// mahjong-companion / socratic-reading-coach：2026-12-05 Bonnie 决定先隐藏（登记与展示待定，
+// socratic 疑似 weread-socrates 继任；两者的 ClawHub 包均不在 CLAWHUB_SLUGS，隐藏仓库即不展示）。
 function isExcludedRepo(name: string, username: string): boolean {
   return (
     name === username ||
     name === 'bonnie-personal-site' ||
     name.endsWith('.github.io') ||
     name === 'price-gap-map' ||
-    name === 'concept-radar-skill'
+    name === 'concept-radar-skill' ||
+    name === 'mahjong-companion' ||
+    name === 'socratic-reading-coach'
   );
 }
 
