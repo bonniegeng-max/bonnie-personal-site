@@ -12,6 +12,13 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    date: '2026-12-05',
+    tag: '公众号 · AI 实操',
+    title: '开工前先答三个问题，我把九期踩的坑压成一张卡',
+    desc: '上一篇讲做完怎么验，这篇往前挪到开工那天。老师给的五条 prompt，九期下来我只留三条：谁在哪个动作上烦、这一期只完成哪一个、三条验收分别看到什么。答不出的就留白，假答案比空格贵；配上 intent/spec/plan 三份短文档，给「改」一个能对账的方向。绿到头不等于能收工。',
+    url: 'https://mp.weixin.qq.com/s/s2OpJFKBiWc3DkfpSaybhA',
+  },
+  {
     date: '2026-12-01',
     tag: '公众号 · AI 实操',
     title: '都说 AI 编程没门槛了，那我做出来的东西怎么还是个玩具？',
