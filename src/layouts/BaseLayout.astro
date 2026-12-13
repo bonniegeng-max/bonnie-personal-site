@@ -122,6 +122,19 @@ const footerGroups = [
       </div>
     </footer>
 
+    <script is:inline>
+      // Vercel Web Analytics：PV / UV / 来源统计（需在 Vercel 后台开启 Web Analytics）
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = '/_vercel/insights/script.js';
+      document.head.appendChild(s);
+    </script>
+
     <script>
       const io = new IntersectionObserver(
         (entries) => {

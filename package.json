@@ -10,6 +10,7 @@
     "add-article": "node scripts/add-article.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "astro": "^4.16.0"
   }
 }
