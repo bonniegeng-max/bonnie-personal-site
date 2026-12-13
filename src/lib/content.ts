@@ -12,6 +12,13 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    date: '2026-12-12',
+    tag: '公众号 · 书评',
+    title: '怕被 AI 替代，其实是在怕不被爱',
+    desc: '怕被 AI 替代，其实是在怕不被爱。读刘擎《爱以成人》，我想通了这件事。',
+    url: 'https://mp.weixin.qq.com/s/Ioh4Y2X0DggGrPduLolMkg',
+  },
+  {
     date: '2026-12-05',
     tag: '公众号 · AI 实操',
     title: '开工前先答三个问题，我把九期踩的坑压成一张卡',
