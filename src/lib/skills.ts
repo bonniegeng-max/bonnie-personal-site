@@ -138,8 +138,13 @@ const CURATED: Record<
   'free-course-share': {
     displayName: '免费课程笔记生产 · free-course-share',
   },
-  'xiaohongshu-prohibited-words': {
-    displayName: '小红书违禁词检测 · xiaohongshu-prohibited-words',
+  // 2026-12-14 巡检 slug 迁移：ClawHub 包 xiaohongshu-prohibited-words 已改 slug 为
+  // prohibited-words（两 slug API 返回同一数据），GitHub 同名 source 仓 12-12 上线——
+  // key 对齐新 slug 后自动去重（同 concept-radar 先例的逆向操作），并补统一句式描述。
+  'prohibited-words': {
+    displayName: '违禁词检测 · prohibited-words',
+    description:
+      '解决「发出去才发现在限流词上翻车」的问题：中文内容平台违禁词离线检测——纯本地词库 + 扫描脚本，不依赖付费 API，覆盖小红书 / 公众号 / 抖音的实测限流词、通用违禁词与广告法红线；发布前必跑，退出码 0 才可发布，词库可出入库养护不过时。',
   },
   'openclaw-publisher': {
     displayName: 'ClawHub 发布工具链 · openclaw-publisher',
@@ -200,6 +205,23 @@ const CURATED: Record<
     // install 写空字符串 → 卡片不显示安装命令（同 token-optimizer 先例）。
     install: '',
   },
+  // 以下 3 个为 2026-12-12 / 12-06 新推仓库，2026-12-14 巡检登记（azhou-editor /
+  // ai-slop-check 12-12 新发；dont-live-as-product 12-06 发布，12-13 构建起上线）。
+  'azhou-editor': {
+    displayName: '阿舟·编辑 · azhou-editor',
+    description:
+      '解决「AI 代笔的稿子一股 AI 味、自己改又越改越乱」的问题：把「AI 当编辑不当代笔」的五步写作法固化成正文生产流程——理思路、搭提纲、写脏稿、编辑挑刺、风格校准，产出素材卡、提纲、分档初稿与去 AI 味终稿。',
+  },
+  'ai-slop-check': {
+    displayName: 'AI 味检测 · ai-slop-check',
+    description:
+      '解决「发布前拿不准这篇像不像 AI 写的」的问题：中文内容 AI 味离线检测——破折号滥用、伪精确数字、黑话词、空转抒情等特征逐项扫描并标出可疑处，规则进 yaml 可自我更新；发布前必跑，宁缺毋滥、不误伤真人文风。',
+  },
+  'dont-live-as-product': {
+    displayName: '别把自己活成产品 · dont-live-as-product',
+    description:
+      '解决「怕被 AI 替代、觉得自己不够有用就不配被选」的问题：AI 时代工具论焦虑诊断——先想通那个底层焦虑，再决定要不要优化自己：你值得被选，不是因为多有用。',
+  },
 };
 
 // 纯 ClawHub-only 的 skill（GitHub 上没有同名仓库）的手写兜底文案。
@@ -227,6 +249,9 @@ const CLAWHUB: Record<string, { displayName: string; description: string; caseUr
 // 2026-11-16 巡检新增 econ-lens、kepu-quickcut、book-traces（第 24~26 个，
 // econ-lens 11-08 发布；kepu-quickcut 10-24 后补上 ClawHub；book-traces 11-01 发布，ClawHub-only）。
 // 2026-11-30 巡检新增 marketing-poster-recipes（第 27 个，11-27 发布，owner 已核实）。
+// 2026-12-14 巡检：xiaohongshu-prohibited-words 在 ClawHub 改名 prohibited-words（slug 迁移，
+// 两 slug 返回同一数据），原条目替换为 prohibited-words；同次新增 dont-live-as-product
+// （12-06 发布）、azhou-editor / ai-slop-check（12-12 发布），owner 均已核实，共 30 个。
 const CLAWHUB_SLUGS: string[] = [
   'beauty-offer-auditor',
   'poetry-resonance',
@@ -246,7 +271,7 @@ const CLAWHUB_SLUGS: string[] = [
   'free-course-share',
   'priority-coach',
   'video-digest',
-  'xiaohongshu-prohibited-words',
+  'prohibited-words',
   'future-journal',
   'concept-radar',
   'xiaohongshu-preflight-check',
@@ -255,6 +280,9 @@ const CLAWHUB_SLUGS: string[] = [
   'kepu-quickcut',
   'book-traces',
   'marketing-poster-recipes',
+  'azhou-editor',
+  'ai-slop-check',
+  'dont-live-as-product',
 ];
 
 // GitHub 仓库名与 ClawHub slug 不一致时的映射（例：仓库叫 concept-radar-skill，
@@ -302,7 +330,9 @@ export const LINES: SkillLine[] = [
     name: '小红书运营线',
     lede: '发笔记前后的合规与生产流水线：词库 → 发布前检测 → 内容生产。',
     order: 'downloads',
-    keys: ['xiaohongshu-prohibited-words', 'xiaohongshu-preflight-check', 'free-course-share'],
+    // 2026-12-14 巡检：prohibited-words 为 ClawHub slug 改名后的新 key；ai-slop-check
+    // （AI 味检测）同为发布前必跑检测，归入本线。
+    keys: ['prohibited-words', 'xiaohongshu-preflight-check', 'free-course-share', 'ai-slop-check'],
   },
   {
     id: 'content-production',
@@ -315,12 +345,14 @@ export const LINES: SkillLine[] = [
       'token-optimizer', // 微信读书阅读数据看板（输入侧，GitHub-only）
       'stoic-coach',
       'priority-coach',
+      'dont-live-as-product', // 想通自己要什么（2026-12-14 登记）
       'concept-radar',
       'museum-explorer',
       'future-journal',
       'video-digest',
       'text-to-comic',
       'text-to-infographic',
+      'azhou-editor', // 正文生产流程（2026-12-14 登记）
       'md-out-of-chat',
       'emoji-sticker-cn',
       'beauty-offer-auditor',
