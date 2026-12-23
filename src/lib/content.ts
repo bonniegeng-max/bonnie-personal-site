@@ -12,6 +12,13 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    date: '2026-12-23',
+    tag: '公众号 · AI 实操',
+    title: '我用AI做捏捏视频，踩了5个坑才敢劝你先别急',
+    desc: '刷到爆款捏捏视频，我掏了 90 多积分开干，半天后看着「果冻流心」和一只「男人的手」冷静了。赛道红海、先调研再动手、AI 视频提示词三宗罪、手碰食物翻车、平台收紧——5 个坑劝你先别急着冲，顺带说透 AI 的随机性为什么总差口气。',
+    url: 'https://mp.weixin.qq.com/s/adQX3bg-TXunkVoCex1TVg',
+  },
+  {
     date: '2026-12-12',
     tag: '公众号 · 书评',
     title: '怕被 AI 替代，其实是在怕不被爱',
